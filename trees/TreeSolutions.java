@@ -1,5 +1,7 @@
 package trees;
 
+import java.util.*;
+
 public class TreeSolutions {
 
     public static void main(String[] args) 
@@ -11,13 +13,22 @@ public class TreeSolutions {
         int totalCount = getCountOfNodes(root);
         System.out.println("The toal Tree Nodes are : " + totalCount);
 
-        // int totalCountV2 = getCountOfNodesBadCode(root);
-        // System.out.println("The Total Tree Node Bad Count : " + totalCountV2);
+        int totalCountV2 = getCountOfNodesBadCode(root);
+        System.out.println("The Total Tree Node Bad Count : " + totalCountV2);
 
-        // // int key = 30;
-        // // boolean found = getThekey(root, key);
+        int key = 70;
+        boolean found = getThekey(root, key);
 
-        // System.out.println("The Key is Found : " + found);
+        System.out.println("The Key is Found : " + found);
+
+        int totalSum = getSumOfNodes(root);
+        System.out.println("The Total Sum is : " + totalSum);
+
+        int largestValue = getMax(root);
+        System.out.println("The Max Value is : " + largestValue);
+
+        int smallestValue = getMin(root);
+        System.out.println("The Min Value is : " +  smallestValue);
 
     }
 
@@ -139,18 +150,74 @@ public class TreeSolutions {
         return getCountOfNodesBadCode(root.left) + getCountOfNodesBadCode(root.right) + 1;
     }
 
-    // public static boolean getThekey(TreeNode root, int key)
-    // {
+    public static boolean getThekey(TreeNode root, int key)
+    {
+        if(root == null )
+        {
+            return false;
+        }
 
-    // }
+        if(root.data == key)
+        {
+            return true;
+        }
 
-    // public static int getSumOfNodes(TreeNode root)
-    // {
-    //     if(root == null)
-    //     {
-    //         return 0;
-    //     }
- 
+        boolean foundLeft = getThekey(root.left, key);
+        boolean foundRight = getThekey(root.right, key);
 
+        boolean found = foundLeft || foundRight;
 
+        return found;
+    }
+
+    public static int getSumOfNodes(TreeNode root)
+    {
+        if(root == null)
+        {
+            return 0;
+        }
+
+        int sumOfLeftNode = getSumOfNodes(root.left);
+        int sumOfRightNode = getSumOfNodes(root.right);
+
+        int total = sumOfLeftNode + sumOfRightNode + root.data;
+
+        return total;
+
+    }
+
+    public static int getMax(TreeNode root)
+    {
+        if(root == null)
+        {
+            return Integer.MIN_VALUE;
+        }
+
+        int leftMaxValue = getMax(root.left);
+        int rightMaxValue = getMax(root.right);
+
+        int MaxValueInrightAndLeft = Math.max(leftMaxValue, rightMaxValue);
+        int MaxValue = Math.max(root.data, MaxValueInrightAndLeft);
+
+        return MaxValue;
+    }
+
+    public static int getMin(TreeNode root)
+    {
+        if(root == null)
+        {
+            return Integer.MAX_VALUE;
+        }
+
+        int leftMinValue = getMin(root.left);
+        int rightMinValue = getMin(root.right);
+
+        int minValueInLeftAndRight = Math.min(leftMinValue, rightMinValue);
+
+        int minValue = Math.min(root.data, minValueInLeftAndRight);
+
+        return minValue;
+    }
+
+    
 }

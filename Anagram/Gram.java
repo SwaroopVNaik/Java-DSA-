@@ -125,6 +125,44 @@ public class Gram {
     }
 
 
+    // charAt() => is used when working with ordinary charcaters operations,
+    // where UTF - 16 code is appropriate
+    // codePoints() => is used when we need to process complete unicode points, including supplymentry,
+    // charcters like emoji
+
+    public static boolean checkIfAnagramWithEmojis(String emoji, String emojiV2)
+    {
+        if(emoji.length() != emojiV2.length())
+        {
+            return false;
+        }
+
+        // double the UTF - 16 unicode (65536) --> for emoji (65536 * 2)
+        // cause char value is 2 bytes and emoji takes 2 * 2 => 4 bytes
+        int [] frequencyCounter = new int[65536 * 2];
+
+        for(int index = 0; index < emoji.length(); index++)
+        {
+            int code = emoji.codePointAt(index);
+
+            frequencyCounter[code]++;
+            frequencyCounter[code]--;
+        }
+
+        boolean result = true;
+
+        for(int checker : frequencyCounter)
+        {
+            if(checker != 0)
+            {
+                result = false;
+                break;
+            }
+        }
+
+        return result;
+    }
+
     public static void main(String[] args) {
         
         // Anagram using character array 
@@ -163,9 +201,27 @@ public class Gram {
 
         System.out.println("Valid Anagram Strings V2 : " + resultV2);
 
+        // Anagram for Emoji
 
+        // Emoji unicode is double of 16 bit that is 16 * 2 = > 32 bit
+        // 1 Character value in java is 2 bytes so 
+        // emoji is 2 * 2 bytes that is 4 bytes
+        // 1 emoji => Bytes in Java
+        // Emoji is bascially called as serogate Pairs cause it uses two char values
 
+        // Difference between charAt() and codePoints()
 
+        // charAt() => is used when working with ordinary charcaters operations,
+        // where UTF - 16 code is appropriate
+        // codePoints() => is used when we need to process complete unicode points, including supplymentry,
+        // charcters like emoji
+
+        String emoji = "a😊💀";
+        String emojiV1 = "😊💀a";
+
+        boolean emojiResult = checkIfAnagramWithEmojis(emoji, emojiV1);
+
+        System.out.println("Valid Emoji Anagram : " + emojiResult);
     }
 
 }

@@ -186,6 +186,14 @@ public class TreeSolutions {
 
     }
 
+    // Minimum Case : 
+    // Finding minimum: When root == null, 
+    // return Integer.MAX_VALUE because the null node should not win the minimum comparison.
+
+    // Maximum Case :
+    // Finding maximum: When root == null, 
+    // return Integer.MIN_VALUE because the null node should not win the maximum comparison.
+
     public static int getMax(TreeNode root)
     {
         if(root == null)
@@ -219,5 +227,6 @@ public class TreeSolutions {
         return minValue;
     }
 
-    
+
+
 }

@@ -17,6 +17,8 @@ public class RamashwaramCafe
             index = index + 1;
         }
 
+        // no sorting here because the array is already sorted.
+
         index = 0;
         int indexTwo = 0;
 

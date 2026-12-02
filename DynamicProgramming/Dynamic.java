@@ -42,6 +42,12 @@ public class Dynamic {
 
         System.out.println("Maximum Coins Required : " + result);
 
+        int fiboNumber = 6;
+        long resultV2 = fiboniccaSeries(fiboNumber);
+
+        System.out.println("Fibo Number : " + resultV2);
+
+
     } 
 
 
@@ -98,7 +104,8 @@ public class Dynamic {
         System.out.println("Number : " + n);
         FunctiontoPrintBackward(n - 1);
     }
- 
+
+    // Top Down Approach (algorithms)
     static int fiboV1(int n)
     {
         if(n < 2)
@@ -188,17 +195,39 @@ public class Dynamic {
 
         for(int coin : coins)
         {
-            int coinsForRest = coinRecursiveHelper(amount - coin, coins);
+            int remainingAmount = coinRecursiveHelper(amount - coin, coins);
 
-            if(coinsForRest != fewestCoins)
+            if(remainingAmount != fewestCoins)
             {
-                int coinsIfLastIsThis = coinsForRest + 1;
+                int totalCoinsRequired = remainingAmount + 1;
 
-                fewestCoins = Math.min(fewestCoins, coinsIfLastIsThis);
+                fewestCoins = Math.min(fewestCoins, totalCoinsRequired);
             }
         }
 
         return fewestCoins;
 
+    }
+
+    // Bottom - Up Approach
+    static long fiboniccaSeries(int fiboNumber)
+    {
+        long [] fibo = new long[fiboNumber + 1];
+        int fiboIndex = 2;
+
+        //initial Seeding
+        fibo[0] = 0; 
+        fibo[1] = 1;
+
+        for(int index = 2; index <= fiboNumber; index = index + 1)
+        {
+            long number =  fibo[index - 1] + fibo[index - 2];
+
+            fibo[fiboIndex++] = number;
+        }
+
+        long number = fibo[fibo.length - 1];
+
+        return number;
     }
 }

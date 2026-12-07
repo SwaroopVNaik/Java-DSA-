@@ -106,4 +106,19 @@ public class QueueArray {
 
     }
 
+    public void reverseDisplay()
+    {
+        if(isEmpty())
+        {
+            System.out.println("Queue is Empty : ");
+            return;
+        }
+
+        for(int i = rear; i > front; i--)
+        {
+            System.out.println(queue[i]);
+        }
+        System.out.println();
+    }
+
 }

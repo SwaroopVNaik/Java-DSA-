@@ -92,7 +92,6 @@ public class ArrayListPrograms {
 
         System.out.println("Is Anagram : " + result);
 
-
     }
 
     public static ArrayList<String> getCommonStudents(ArrayList <String> List1, 

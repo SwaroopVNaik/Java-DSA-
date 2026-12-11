@@ -106,7 +106,7 @@ public class CircularQueue
         int index = (front + 1) % size;
         do
         {
-
+            
             System.out.println(Cqueue[index] + " ");
             index = (index + 1) % size;
 

@@ -184,8 +184,8 @@ public class ArrayListPrograms {
 
         // assume postive case find the evidence for negative scenario
         boolean result = true; 
-        HashMap<Character, Integer>  str1map = new HashMap<>(); 
-        HashMap<Character, Integer>  str2map = new HashMap<>(); 
+        HashMap <Character, Integer>  str1map = new HashMap<>(); 
+        HashMap <Character, Integer>  str2map = new HashMap<>(); 
 
         // adding the charcters in hashmap 1
         for(int index = 0; index < str1.length(); index = index + 1)

@@ -4,7 +4,7 @@ public class CircularQueueDriver
 {
     public static void main(String[] args) 
     {
-        CircularQueue CQueue = new CircularQueue(7);
+        CircularQueue CQueue = new CircularQueue(6);
 
         CQueue.enqueue(10);
         CQueue.enqueue(20);

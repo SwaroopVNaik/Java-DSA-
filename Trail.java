@@ -1,139 +1,71 @@
-import java.lang.classfile.instruction.ConvertInstruction;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+
 public class Trail {
 
-    static void printingTheUserInputV1()
+    public List<List<Integer>> findDifference(int[] nums1, int[] nums2) 
     {
-        // getting the input form user single character Each time and storing in the array each interation 
-        Scanner scanner = new Scanner(System.in);
 
-        char [] message = new char[5];
+        HashSet <Integer> setOne = new HashSet<>();
 
-        System.out.println("Enter the message : " );
-
-        for(int index = 0; index < message.length; index = index + 1)
+        for(int index = 0; index < nums1.length; index = index + 1)
         {
-            message[index] = scanner.next().charAt(0);
+            setOne.add(nums1[index]);
         }
 
-        System.out.println("message : " +  String.valueOf(message));
+        HashSet <Integer> setTwo = new HashSet<>();
 
-        scanner.close();
-    }
-
-    static void printingTheUserInputV2()
-    {
-        Scanner scanner = new Scanner(System.in);
-
-        // getting the input from the user at once as String and stroing it in an array as character 
-
-        System.out.println("Enter the message : ");
-
-        String MSG = scanner.next();
-
-        char [] Message = MSG.toCharArray();
-
-        System.out.println("Message : " + String.valueOf(Message));
-
-        scanner.close();
-    }
-
-    static void printingTheUserInputV3()
-    {
-        Scanner scanner = new Scanner(System.in);
-
-        System.out.println("Enter the Message : ");
-
-        String MSG = scanner.next();
-
-        char [] message = new char[MSG.length()];
-
-        for(int index = 0; index < message.length; index = index + 1)
+        for(int index = 0; index < nums2.length; index = index + 1)
         {
-            message[index] = MSG.charAt(index);
+            setTwo.add(nums2[index]);
         }
 
-        System.out.println("Message : " + String.valueOf(message));
+        ArrayList <Integer> array1 = new ArrayList<>();
 
-        scanner.close();
-    }
-
-    static void convertingbetweencharandstring()
-    {
-        char [] word = {'S', 'W', 'A', 'R', 'O', 'O', 'P'};
-
-        String name = "SWAROOP.V.Naik";
-
-        // String To char
-        System.out.println("Converting The String : "+ name + " : To char");
-        char [] message = name.toCharArray();
-        for(char letter : message)
+        for(int index = 0; index < nums1.length; index = index + 1)
         {
-            System.out.print(letter + " ");
+            if(!setTwo.contains(nums1[index]))
+            {
+                if(!array1.contains(nums1[index]))
+                {
+                    array1.add(nums1[index]);
+                }
+            }
         }
 
-        // char to string
+        ArrayList <Integer> array2 = new ArrayList<>();
 
-        System.out.println("\nconverting char to string : ");
-        System.out.println(String.valueOf(message));
+        for(int index = 0; index < nums2.length; index = index + 1)
+        {
+            if(!setOne.contains(nums2[index]))
+            {
+                if(!array2.contains(nums1[index]) && index < nums1.length)
+                {
+                    array2.add(nums2[index]);
+                }
+            }
+        }
 
-        // Part of char to string
-        System.out.println("\nPrinting part of char to string : ");
-        System.out.println(String.valueOf(word, 0 , 6));
+        List<List<Integer>> uniqueElements = new ArrayList<>();
+
+        uniqueElements.add(array1);
+        uniqueElements.add(array2);
+
+        return uniqueElements;
     }
 
-    static void changeValues()
-    {
-        String name = "swaroop";
 
-        char [] newname = name.toCharArray();
+    public static void main(String[] args) {
 
-        newname[0] = 'p';
+        int [] nums1 = {-73};
 
-        System.out.println(Arrays.toString(newname));
+        int [] nums2 = {-66, 9, -54, -32, 94, 11};
 
-        // string value does not change so it is immutable !
-        System.out.println(name);
+        Trail obj = new Trail();
+
+        obj.findDifference(nums1, nums2); 
+
     }
-
-    public static void main(String[] args) 
-    {
-        char [] array = {'J', 'a', 'v', 'a'};
-
-        // array[array.length - 1] = 'P'; // mutable 
-
-        // for(char c : array)
-        // {
-        //     System.out.print(c + " ");
-        // }
-
-        // for(int index = array.length - 1; index >= 0; index = index - 1)
-        // {
-        //     System.out.println(array[index]);
-        // }
-
-        // System.out.println(array);
-        // System.out.println("Name : " + array);
-
-        // System.out.println(Arrays.toString(array));
-
-        // System.out.println(String.valueOf(array));
-
-        // System.out.println("Name : " + String.valueOf(array));
-
-        convertingbetweencharandstring();
-
-        changeValues();
-
-        // Arrays fill method
-        char [] arr = new char[5];
-        Arrays.fill(arr, '*');
-
-        System.out.println(arr);
-
-        Arrays.fill(arr, 1, 3, '#');
-
-        System.out.println(arr);
-    }
-    
 }
+

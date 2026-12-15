@@ -30,6 +30,8 @@ public class MainQueueArray {
 
         Queue.display(); // display the elements
 
+        System.out.println(Queue.isFull());
+
         System.out.println("-----------------");
         System.out.println("First Element");
         System.out.println("-----------------");

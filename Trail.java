@@ -1,71 +1,56 @@
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
+import java.util.Arrays;
 
 public class Trail {
 
-    public List<List<Integer>> findDifference(int[] nums1, int[] nums2) 
+    public static void balCode(int [] array)
     {
+        int i = 0;
+        int j = 0;
 
-        HashSet <Integer> setOne = new HashSet<>();
-
-        for(int index = 0; index < nums1.length; index = index + 1)
+        while(i < array.length && j < array.length)
         {
-            setOne.add(nums1[index]);
-        }
-
-        HashSet <Integer> setTwo = new HashSet<>();
-
-        for(int index = 0; index < nums2.length; index = index + 1)
-        {
-            setTwo.add(nums2[index]);
-        }
-
-        ArrayList <Integer> array1 = new ArrayList<>();
-
-        for(int index = 0; index < nums1.length; index = index + 1)
-        {
-            if(!setTwo.contains(nums1[index]))
+            if(i == array.length - 1 && j == array.length - 1 && i == j)
             {
-                if(!array1.contains(nums1[index]))
+                if(array[i] == array[j])
                 {
-                    array1.add(nums1[index]);
+                    array[j] = -1;
+                    break;
                 }
             }
-        }
 
-        ArrayList <Integer> array2 = new ArrayList<>();
-
-        for(int index = 0; index < nums2.length; index = index + 1)
-        {
-            if(!setOne.contains(nums2[index]))
+            if(i < array.length && j < array.length)
             {
-                if(!array2.contains(nums1[index]) && index < nums1.length)
+                if(array[i] == array[j])
                 {
-                    array2.add(nums2[index]);
+                    j++;
                 }
             }
+
+            if(i < array.length && j < array.length)
+            {
+                if(array[i] > array[j])
+                {
+                    array[j] = -1;
+                    j++;
+                }
+            }
+
+            if(i < array.length && j < array.length)
+            {
+                if(array[j] > array[i])
+                {
+                    array[i] = array[j];
+                    i++;
+                }
+            }
+
         }
 
-        List<List<Integer>> uniqueElements = new ArrayList<>();
-
-        uniqueElements.add(array1);
-        uniqueElements.add(array2);
-
-        return uniqueElements;
+        System.out.println(Arrays.toString(array));
     }
-
-
-    public static void main(String[] args) {
-
-        int [] nums1 = {-73};
-
-        int [] nums2 = {-66, 9, -54, -32, 94, 11};
-
-        Trail obj = new Trail();
-
-        obj.findDifference(nums1, nums2); 
-
+    public static void main(String[] args) 
+    {
+        int [] array = {13, 14, 15, 13, 14, 13, 0, 5};
+        balCode(array);
     }
 }
-
